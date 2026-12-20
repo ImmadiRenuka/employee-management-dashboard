@@ -6,6 +6,7 @@ import Employees from "./pages/Employees";
 import EmployeeDetails from "./pages/EmployeeDetails";
 import Login from "./pages/Login";
 
+
 function App() {
   return (
     <BrowserRouter>
