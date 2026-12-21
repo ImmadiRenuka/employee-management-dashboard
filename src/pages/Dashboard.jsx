@@ -37,6 +37,14 @@ function Dashboard() {
     },
   ];
 
+  const employees = [
+    { id: 1, name: "Aarav Sharma", role: "Frontend Developer", department: "Engineering", status: "Active" },
+    { id: 2, name: "Priya Reddy", role: "UI/UX Designer", department: "Design", status: "Active" },
+    { id: 3, name: "Rahul Verma", role: "Backend Developer", department: "Engineering", status: "On Leave" },
+    { id: 4, name: "Sneha Patel", role: "HR Manager", department: "Human Resources", status: "Active" },
+    { id: 5, name: "Arjun Kumar", role: "Data Analyst", department: "Analytics", status: "Inactive" },
+  ];
+
   return (
     <div className="dashboard">
       <div className="dashboard-heading">
@@ -63,6 +71,58 @@ function Dashboard() {
           );
         })}
       </div>
+
+      <section className="recent-employees">
+        <div className="section-heading">
+          <div>
+            <h2>Recent Employees</h2>
+            <p>Recently added employees to your organization.</p>
+          </div>
+
+          <button className="view-all-btn">View All</button>
+        </div>
+
+        <div className="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {employees.map((employee) => (
+                <tr key={employee.id}>
+                  <td>
+                    <div className="employee-name">
+                      <div className="employee-avatar">
+                        {employee.name.charAt(0)}
+                      </div>
+                      <strong>{employee.name}</strong>
+                    </div>
+                  </td>
+
+                  <td>{employee.role}</td>
+                  <td>{employee.department}</td>
+
+                  <td>
+                    <span
+                      className={`status-badge ${employee.status
+                        .toLowerCase()
+                        .replace(" ", "-")}`}
+                    >
+                      {employee.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }
