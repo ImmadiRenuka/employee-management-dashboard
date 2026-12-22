@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Search, Plus, Eye, Pencil, Trash2, Users } from "lucide-react";
 
+
 function Employees() {
   const [employees, setEmployees] = useState([
     { id: 1, name: "Aarav Sharma", email: "aarav@gmail.com", role: "Frontend Developer", department: "Engineering", status: "Active" },
@@ -14,6 +15,16 @@ function Employees() {
   const [search, setSearch] = useState("");
   const [department, setDepartment] = useState("All");
   const [status, setStatus] = useState("All");
+
+  const [showForm, setShowForm] = useState(false);
+
+const [formData, setFormData] = useState({
+  name: "",
+  email: "",
+  role: "",
+  department: "Engineering",
+  status: "Active",
+});
 
   const filteredEmployees = employees.filter((employee) => {
     const matchesSearch =
@@ -34,6 +45,30 @@ function Employees() {
       "Are you sure you want to delete this employee?"
     );
 
+    const handleAddEmployee = (event) => {
+  event.preventDefault();
+
+  const newEmployee = {
+    id: Date.now(),
+    ...formData,
+  };
+
+  setEmployees((previousEmployees) => [
+    ...previousEmployees,
+    newEmployee,
+  ]);
+
+  setFormData({
+    name: "",
+    email: "",
+    role: "",
+    department: "Engineering",
+    status: "Active",
+  });
+
+  setShowForm(false);
+};
+
     if (confirmed) {
       setEmployees((previousEmployees) =>
         previousEmployees.filter((employee) => employee.id !== id)
@@ -49,11 +84,13 @@ function Employees() {
           <p>Manage and monitor your organization's employees.</p>
         </div>
 
-        <button className="add-employee-btn">
-          <Plus size={18} />
-          Add Employee
-        </button>
-      </div>
+        <button
+                    className="add-employee-btn"
+                     onClick={() => setShowForm(true)}
+                  >
+  <Plus size={18} />
+  Add Employee
+</button>
 
       <div className="employee-filters">
         <div className="employee-search">
