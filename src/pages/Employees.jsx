@@ -1,7 +1,7 @@
 
+
 import { useState } from "react";
 import { Search, Plus, Eye, Pencil, Trash2, Users } from "lucide-react";
-
 
 function Employees() {
   const [employees, setEmployees] = useState([
@@ -15,17 +15,17 @@ function Employees() {
   const [search, setSearch] = useState("");
   const [department, setDepartment] = useState("All");
   const [status, setStatus] = useState("All");
-
   const [showForm, setShowForm] = useState(false);
 
-const [formData, setFormData] = useState({
-  name: "",
-  email: "",
-  role: "",
-  department: "Engineering",
-  status: "Active",
-});
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    role: "",
+    department: "Engineering",
+    status: "Active",
+  });
 
+  // Search and filter employees
   const filteredEmployees = employees.filter((employee) => {
     const matchesSearch =
       employee.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -40,34 +40,11 @@ const [formData, setFormData] = useState({
     return matchesSearch && matchesDepartment && matchesStatus;
   });
 
+  // Delete employee
   const handleDelete = (id) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this employee?"
     );
-
-    const handleAddEmployee = (event) => {
-  event.preventDefault();
-
-  const newEmployee = {
-    id: Date.now(),
-    ...formData,
-  };
-
-  setEmployees((previousEmployees) => [
-    ...previousEmployees,
-    newEmployee,
-  ]);
-
-  setFormData({
-    name: "",
-    email: "",
-    role: "",
-    department: "Engineering",
-    status: "Active",
-  });
-
-  setShowForm(false);
-};
 
     if (confirmed) {
       setEmployees((previousEmployees) =>
@@ -76,8 +53,35 @@ const [formData, setFormData] = useState({
     }
   };
 
+  // Add new employee
+  const handleAddEmployee = (event) => {
+    event.preventDefault();
+
+    const newEmployee = {
+      id: Date.now(),
+      ...formData,
+    };
+
+    setEmployees((previousEmployees) => [
+      ...previousEmployees,
+      newEmployee,
+    ]);
+
+    setFormData({
+      name: "",
+      email: "",
+      role: "",
+      department: "Engineering",
+      status: "Active",
+    });
+
+    setShowForm(false);
+  };
+
   return (
     <div className="employees-page">
+
+      {/* Page Heading */}
       <div className="employees-heading">
         <div>
           <h1>Employee Directory</h1>
@@ -85,13 +89,108 @@ const [formData, setFormData] = useState({
         </div>
 
         <button
-                    className="add-employee-btn"
-                     onClick={() => setShowForm(true)}
-                  >
-  <Plus size={18} />
-  Add Employee
-</button>
+          className="add-employee-btn"
+          onClick={() => setShowForm(true)}
+        >
+          <Plus size={18} />
+          Add Employee
+        </button>
+      </div>
 
+      {/* Add Employee Form */}
+      {showForm && (
+        <div className="employee-form-container">
+          <h2>Add New Employee</h2>
+
+          <form onSubmit={handleAddEmployee}>
+            <div className="form-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                placeholder="Enter employee name"
+                value={formData.name}
+                onChange={(event) =>
+                  setFormData({ ...formData, name: event.target.value })
+                }
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Email</label>
+              <input
+                type="email"
+                placeholder="Enter email address"
+                value={formData.email}
+                onChange={(event) =>
+                  setFormData({ ...formData, email: event.target.value })
+                }
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Role</label>
+              <input
+                type="text"
+                placeholder="Enter job role"
+                value={formData.role}
+                onChange={(event) =>
+                  setFormData({ ...formData, role: event.target.value })
+                }
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Department</label>
+              <select
+                value={formData.department}
+                onChange={(event) =>
+                  setFormData({ ...formData, department: event.target.value })
+                }
+              >
+                <option>Engineering</option>
+                <option>Design</option>
+                <option>Marketing</option>
+                <option>Human Resources</option>
+                <option>Finance</option>
+                <option>Analytics</option>
+              </select>
+            </div>
+
+            <div className="form-group">
+              <label>Status</label>
+              <select
+                value={formData.status}
+                onChange={(event) =>
+                  setFormData({ ...formData, status: event.target.value })
+                }
+              >
+                <option>Active</option>
+                <option>Inactive</option>
+                <option>On Leave</option>
+              </select>
+            </div>
+
+            <div className="form-actions">
+              <button type="submit" className="add-employee-btn">
+                Save Employee
+              </button>
+
+              <button
+                type="button"
+                className="cancel-btn"
+                onClick={() => setShowForm(false)}
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Search and Filters */}
       <div className="employee-filters">
         <div className="employee-search">
           <Search size={19} />
@@ -125,6 +224,7 @@ const [formData, setFormData] = useState({
         </select>
       </div>
 
+      {/* Employee Table */}
       <div className="employee-list-card">
         <div className="employee-list-heading">
           <h2>All Employees</h2>
