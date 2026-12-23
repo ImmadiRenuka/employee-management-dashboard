@@ -16,6 +16,7 @@ function Employees() {
   const [department, setDepartment] = useState("All");
   const [status, setStatus] = useState("All");
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -80,6 +81,19 @@ function Employees() {
 
   return (
     <div className="employees-page">
+      
+      const handleEdit = (employee) => {
+  setFormData({
+    name: employee.name,
+    email: employee.email,
+    role: employee.role,
+    department: employee.department,
+    status: employee.status,
+  });
+
+  setEditingId(employee.id);
+  setShowForm(true);
+};
 
       {/* Page Heading */}
       <div className="employees-heading">
