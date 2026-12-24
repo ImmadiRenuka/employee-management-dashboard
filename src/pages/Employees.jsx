@@ -1,5 +1,4 @@
 
-
 import { useState } from "react";
 import { Search, Plus, Eye, Pencil, Trash2, Users } from "lucide-react";
 
@@ -41,6 +40,20 @@ function Employees() {
     return matchesSearch && matchesDepartment && matchesStatus;
   });
 
+  // Reset form
+  const resetForm = () => {
+    setFormData({
+      name: "",
+      email: "",
+      role: "",
+      department: "Engineering",
+      status: "Active",
+    });
+
+    setEditingId(null);
+    setShowForm(false);
+  };
+
   // Delete employee
   const handleDelete = (id) => {
     const confirmed = window.confirm(
@@ -54,46 +67,49 @@ function Employees() {
     }
   };
 
-  // Add new employee
+  // Add or update employee
   const handleAddEmployee = (event) => {
     event.preventDefault();
 
-    const newEmployee = {
-      id: Date.now(),
-      ...formData,
-    };
+    if (editingId !== null) {
+      setEmployees((previousEmployees) =>
+        previousEmployees.map((employee) =>
+          employee.id === editingId
+            ? { ...employee, ...formData }
+            : employee
+        )
+      );
+    } else {
+      const newEmployee = {
+        id: Date.now(),
+        ...formData,
+      };
 
-    setEmployees((previousEmployees) => [
-      ...previousEmployees,
-      newEmployee,
-    ]);
+      setEmployees((previousEmployees) => [
+        ...previousEmployees,
+        newEmployee,
+      ]);
+    }
 
+    resetForm();
+  };
+
+  // Edit employee
+  const handleEdit = (employee) => {
     setFormData({
-      name: "",
-      email: "",
-      role: "",
-      department: "Engineering",
-      status: "Active",
+      name: employee.name,
+      email: employee.email,
+      role: employee.role,
+      department: employee.department,
+      status: employee.status,
     });
 
-    setShowForm(false);
+    setEditingId(employee.id);
+    setShowForm(true);
   };
 
   return (
     <div className="employees-page">
-      
-      const handleEdit = (employee) => {
-  setFormData({
-    name: employee.name,
-    email: employee.email,
-    role: employee.role,
-    department: employee.department,
-    status: employee.status,
-  });
-
-  setEditingId(employee.id);
-  setShowForm(true);
-};
 
       {/* Page Heading */}
       <div className="employees-heading">
@@ -104,17 +120,20 @@ function Employees() {
 
         <button
           className="add-employee-btn"
-          onClick={() => setShowForm(true)}
+          onClick={() => {
+            resetForm();
+            setShowForm(true);
+          }}
         >
           <Plus size={18} />
           Add Employee
         </button>
       </div>
 
-      {/* Add Employee Form */}
+      {/* Add and Edit Employee Form */}
       {showForm && (
         <div className="employee-form-container">
-          <h2>Add New Employee</h2>
+          <h2>{editingId !== null ? "Edit Employee" : "Add New Employee"}</h2>
 
           <form onSubmit={handleAddEmployee}>
             <div className="form-group">
@@ -189,13 +208,13 @@ function Employees() {
 
             <div className="form-actions">
               <button type="submit" className="add-employee-btn">
-                Save Employee
+                {editingId !== null ? "Update Employee" : "Save Employee"}
               </button>
 
               <button
                 type="button"
                 className="cancel-btn"
-                onClick={() => setShowForm(false)}
+                onClick={resetForm}
               >
                 Cancel
               </button>
@@ -292,7 +311,10 @@ function Employees() {
                         <Eye size={17} />
                       </button>
 
-                      <button aria-label={`Edit ${employee.name}`}>
+                      <button
+                        aria-label={`Edit ${employee.name}`}
+                        onClick={() => handleEdit(employee)}
+                      >
                         <Pencil size={17} />
                       </button>
 
