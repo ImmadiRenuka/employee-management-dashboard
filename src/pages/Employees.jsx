@@ -307,9 +307,16 @@ function Employees() {
 
                   <td>
                     <div className="employee-actions">
-                      <button aria-label={`View ${employee.name}`}>
-                        <Eye size={17} />
-                      </button>
+                      <button
+                             aria-label={`View ${employee.name}`}
+                              onClick={() =>
+                              navigate(`/employees/${employee.id}`, {
+                                state: { employee },
+                                   })
+                                        }
+                                       >
+                                  <Eye size={17} />
+                                     </button>
 
                       <button
                         aria-label={`Edit ${employee.name}`}
