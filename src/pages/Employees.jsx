@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Search, Plus, Eye, Pencil, Trash2, Users } from "lucide-react";
 
 function Employees() {
@@ -16,6 +17,7 @@ function Employees() {
   const [status, setStatus] = useState("All");
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     name: "",
