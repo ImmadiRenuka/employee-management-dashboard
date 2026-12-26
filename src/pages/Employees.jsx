@@ -1,24 +1,23 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, Plus, Eye, Pencil, Trash2, Users } from "lucide-react";
+import {
+  Search,
+  Plus,
+  Eye,
+  Pencil,
+  Trash2,
+  Users,
+} from "lucide-react";
+import { useEmployees } from "../context/EmployeeContext";
 
 function Employees() {
-  const [employees, setEmployees] = useState([
-    { id: 1, name: "Aarav Sharma", email: "aarav@gmail.com", role: "Frontend Developer", department: "Engineering", status: "Active" },
-    { id: 2, name: "Priya Reddy", email: "priya@gmail.com", role: "UI/UX Designer", department: "Design", status: "Active" },
-    { id: 3, name: "Rahul Verma", email: "rahul@gmail.com", role: "Backend Developer", department: "Engineering", status: "On Leave" },
-    { id: 4, name: "Sneha Patel", email: "sneha@gmail.com", role: "HR Manager", department: "Human Resources", status: "Active" },
-    { id: 5, name: "Arjun Kumar", email: "arjun@gmail.com", role: "Data Analyst", department: "Analytics", status: "Inactive" },
-  ]);
+  // Shared employee data from Context API
+  const { employees, setEmployees } = useEmployees();
 
-  const [search, setSearch] = useState("");
-  const [department, setDepartment] = useState("All");
-  const [status, setStatus] = useState("All");
-  const [showForm, setShowForm] = useState(false);
-  const [editingId, setEditingId] = useState(null);
   const navigate = useNavigate();
 
+  // Form state
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,7 +26,15 @@ function Employees() {
     status: "Active",
   });
 
-  // Search and filter employees
+  const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+
+  // Search and filter state
+  const [search, setSearch] = useState("");
+  const [department, setDepartment] = useState("All");
+  const [status, setStatus] = useState("All");
+
+  // Filter employees
   const filteredEmployees = employees.filter((employee) => {
     const matchesSearch =
       employee.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -112,12 +119,13 @@ function Employees() {
 
   return (
     <div className="employees-page">
-
       {/* Page Heading */}
       <div className="employees-heading">
         <div>
           <h1>Employee Directory</h1>
-          <p>Manage and monitor your organization's employees.</p>
+          <p>
+            Manage and monitor your organization's employees.
+          </p>
         </div>
 
         <button
@@ -132,10 +140,12 @@ function Employees() {
         </button>
       </div>
 
-      {/* Add and Edit Employee Form */}
+      {/* Add and Edit Form */}
       {showForm && (
         <div className="employee-form-container">
-          <h2>{editingId !== null ? "Edit Employee" : "Add New Employee"}</h2>
+          <h2>
+            {editingId !== null ? "Edit Employee" : "Add New Employee"}
+          </h2>
 
           <form onSubmit={handleAddEmployee}>
             <div className="form-group">
@@ -145,7 +155,10 @@ function Employees() {
                 placeholder="Enter employee name"
                 value={formData.name}
                 onChange={(event) =>
-                  setFormData({ ...formData, name: event.target.value })
+                  setFormData({
+                    ...formData,
+                    name: event.target.value,
+                  })
                 }
                 required
               />
@@ -158,7 +171,10 @@ function Employees() {
                 placeholder="Enter email address"
                 value={formData.email}
                 onChange={(event) =>
-                  setFormData({ ...formData, email: event.target.value })
+                  setFormData({
+                    ...formData,
+                    email: event.target.value,
+                  })
                 }
                 required
               />
@@ -171,7 +187,10 @@ function Employees() {
                 placeholder="Enter job role"
                 value={formData.role}
                 onChange={(event) =>
-                  setFormData({ ...formData, role: event.target.value })
+                  setFormData({
+                    ...formData,
+                    role: event.target.value,
+                  })
                 }
                 required
               />
@@ -182,7 +201,10 @@ function Employees() {
               <select
                 value={formData.department}
                 onChange={(event) =>
-                  setFormData({ ...formData, department: event.target.value })
+                  setFormData({
+                    ...formData,
+                    department: event.target.value,
+                  })
                 }
               >
                 <option>Engineering</option>
@@ -199,7 +221,10 @@ function Employees() {
               <select
                 value={formData.status}
                 onChange={(event) =>
-                  setFormData({ ...formData, status: event.target.value })
+                  setFormData({
+                    ...formData,
+                    status: event.target.value,
+                  })
                 }
               >
                 <option>Active</option>
@@ -244,7 +269,9 @@ function Employees() {
           <option value="All">All Departments</option>
           <option value="Engineering">Engineering</option>
           <option value="Design">Design</option>
+          <option value="Marketing">Marketing</option>
           <option value="Human Resources">Human Resources</option>
+          <option value="Finance">Finance</option>
           <option value="Analytics">Analytics</option>
         </select>
 
@@ -310,15 +337,15 @@ function Employees() {
                   <td>
                     <div className="employee-actions">
                       <button
-                             aria-label={`View ${employee.name}`}
-                              onClick={() =>
-                              navigate(`/employees/${employee.id}`, {
-                                state: { employee },
-                                   })
-                                        }
-                                       >
-                                  <Eye size={17} />
-                                     </button>
+                        aria-label={`View ${employee.name}`}
+                        onClick={() =>
+                          navigate(`/employees/${employee.id}`, {
+                            state: { employee },
+                          })
+                        }
+                      >
+                        <Eye size={17} />
+                      </button>
 
                       <button
                         aria-label={`Edit ${employee.name}`}
