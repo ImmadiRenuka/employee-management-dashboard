@@ -1,3 +1,4 @@
+
 import {
   Users,
   UserCheck,
@@ -5,55 +6,60 @@ import {
   UserPlus,
 } from "lucide-react";
 
+import { useNavigate } from "react-router-dom";
+import { useEmployees } from "../context/EmployeeContext";
+
 function Dashboard() {
+  const { employees } = useEmployees();
+  const navigate = useNavigate();
+
+  // Calculate statistics from shared employee data
   const stats = [
     {
       title: "Total Employees",
-      value: "248",
-      change: "+12%",
+      value: employees.length,
+      change: "Current team size",
       icon: Users,
       color: "blue",
     },
     {
       title: "Active Employees",
-      value: "220",
-      change: "+8%",
+      value: employees.filter((emp) => emp.status === "Active").length,
+      change: "Currently active",
       icon: UserCheck,
       color: "green",
     },
     {
       title: "On Leave",
-      value: "18",
-      change: "This month",
+      value: employees.filter((emp) => emp.status === "On Leave").length,
+      change: "Currently on leave",
       icon: UserMinus,
       color: "orange",
     },
     {
-      title: "New Employees",
-      value: "10",
-      change: "+5%",
+      title: "Inactive Employees",
+      value: employees.filter((emp) => emp.status === "Inactive").length,
+      change: "Currently inactive",
       icon: UserPlus,
       color: "purple",
     },
   ];
 
-  const employees = [
-    { id: 1, name: "Aarav Sharma", role: "Frontend Developer", department: "Engineering", status: "Active" },
-    { id: 2, name: "Priya Reddy", role: "UI/UX Designer", department: "Design", status: "Active" },
-    { id: 3, name: "Rahul Verma", role: "Backend Developer", department: "Engineering", status: "On Leave" },
-    { id: 4, name: "Sneha Patel", role: "HR Manager", department: "Human Resources", status: "Active" },
-    { id: 5, name: "Arjun Kumar", role: "Data Analyst", department: "Analytics", status: "Inactive" },
-  ];
+  // Show the five most recently added employees
+  const recentEmployees = [...employees].slice(-5).reverse();
 
   return (
     <div className="dashboard">
       <div className="dashboard-heading">
         <div>
           <h1>Dashboard Overview</h1>
-          <p>Welcome back! Here's what's happening in your organization.</p>
+          <p>
+            Welcome back! Here's what's happening in your organization.
+          </p>
         </div>
       </div>
 
+      {/* Statistics Cards */}
       <div className="stats-grid">
         {stats.map((stat) => {
           const Icon = stat.icon;
@@ -72,6 +78,7 @@ function Dashboard() {
         })}
       </div>
 
+      {/* Recent Employees */}
       <section className="recent-employees">
         <div className="section-heading">
           <div>
@@ -79,7 +86,12 @@ function Dashboard() {
             <p>Recently added employees to your organization.</p>
           </div>
 
-          <button className="view-all-btn">View All</button>
+          <button
+            className="view-all-btn"
+            onClick={() => navigate("/employees")}
+          >
+            View All
+          </button>
         </div>
 
         <div className="table-container">
@@ -94,13 +106,14 @@ function Dashboard() {
             </thead>
 
             <tbody>
-              {employees.map((employee) => (
+              {recentEmployees.map((employee) => (
                 <tr key={employee.id}>
                   <td>
                     <div className="employee-name">
                       <div className="employee-avatar">
                         {employee.name.charAt(0)}
                       </div>
+
                       <strong>{employee.name}</strong>
                     </div>
                   </td>
@@ -121,6 +134,14 @@ function Dashboard() {
               ))}
             </tbody>
           </table>
+
+          {recentEmployees.length === 0 && (
+            <div className="empty-state">
+              <Users size={35} />
+              <h3>No employees yet</h3>
+              <p>Add employees to see them here.</p>
+            </div>
+          )}
         </div>
       </section>
     </div>
