@@ -1,4 +1,10 @@
-import { createContext, useContext, useState } from "react";
+
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+} from "react";
 
 const EmployeeContext = createContext();
 
@@ -11,7 +17,22 @@ const initialEmployees = [
 ];
 
 export function EmployeeProvider({ children }) {
-  const [employees, setEmployees] = useState(initialEmployees);
+
+  const [employees, setEmployees] = useState(() => {
+    try {
+      const savedEmployees = localStorage.getItem("employees");
+
+      return savedEmployees
+        ? JSON.parse(savedEmployees)
+        : initialEmployees;
+    } catch {
+      return initialEmployees;
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem("employees", JSON.stringify(employees));
+  }, [employees]);
 
   return (
     <EmployeeContext.Provider value={{ employees, setEmployees }}>
