@@ -1,3 +1,4 @@
+
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { EmployeeProvider } from "./context/EmployeeContext";
@@ -10,18 +11,20 @@ import Login from "./pages/Login";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<Login />} />
+    <EmployeeProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
 
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="employees" element={<Employees />} />
-          <Route path="employees/add" element={<Employees />} />
-          <Route path="employees/:id" element={<EmployeeDetails />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+          <Route path="/" element={<MainLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="employees" element={<Employees />} />
+            <Route path="employees/add" element={<Employees />} />
+            <Route path="employees/:id" element={<EmployeeDetails />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </EmployeeProvider>
   );
 }
 
