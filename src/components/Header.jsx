@@ -1,6 +1,10 @@
+
 import { Search, Bell, Sun, Moon } from "lucide-react";
+import { useTheme } from "../context/ThemeContext";
 
 function Header() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <header className="header">
       <div className="header-search">
@@ -13,8 +17,17 @@ function Header() {
       </div>
 
       <div className="header-actions">
-        <button className="icon-button" aria-label="Toggle theme">
-          <Sun size={20} />
+        <button
+          className="icon-button"
+          onClick={toggleTheme}
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          {theme === "light" ? (
+            <Moon size={20} />
+          ) : (
+            <Sun size={20} />
+          )}
         </button>
 
         <button className="icon-button" aria-label="Notifications">
