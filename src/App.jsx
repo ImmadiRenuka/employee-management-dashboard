@@ -2,12 +2,14 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { EmployeeProvider } from "./context/EmployeeContext";
+import { ThemeProvider } from "./context/ThemeContext";
 
 import MainLayout from "./layouts/MainLayout";
 import Dashboard from "./pages/Dashboard";
 import Employees from "./pages/Employees";
 import EmployeeDetails from "./pages/EmployeeDetails";
 import Login from "./pages/Login";
+
 
 function App() {
   return (
