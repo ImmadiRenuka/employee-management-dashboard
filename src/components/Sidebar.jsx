@@ -1,4 +1,5 @@
-import { NavLink } from "react-router-dom";
+
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
@@ -7,13 +8,22 @@ import {
   UserPlus,
   BriefcaseBusiness,
 } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 function Sidebar() {
+  const navigate = useNavigate();
+  const { logout } = useAuth();
+
   const menuItems = [
     { name: "Dashboard", path: "/", icon: LayoutDashboard },
     { name: "Employees", path: "/employees", icon: Users },
     { name: "Add Employee", path: "/employees/add", icon: UserPlus },
   ];
+
+  function handleLogout() {
+    logout();
+    navigate("/login", { replace: true });
+  }
 
   return (
     <aside className="sidebar">
@@ -49,7 +59,7 @@ function Sidebar() {
           <span>Settings</span>
         </button>
 
-        <button className="nav-link">
+        <button className="nav-link" onClick={handleLogout}>
           <LogOut size={20} />
           <span>Logout</span>
         </button>

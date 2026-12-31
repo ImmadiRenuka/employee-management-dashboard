@@ -1,16 +1,22 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 import { Eye, EyeOff, Users } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
   const navigate = useNavigate();
+  const { login, isAuthenticated } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
 
   function handleLogin(e) {
     e.preventDefault();
@@ -22,7 +28,7 @@ function Login() {
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Please enter a valid email address.");
+      setError("Enter a valid email address.");
       return;
     }
 
@@ -33,11 +39,10 @@ function Login() {
 
     setLoading(true);
 
-    // Frontend-only demo login; no real authentication.
     setTimeout(() => {
-      setLoading(false);
+      login();
       navigate("/");
-    }, 700);
+    }, 500);
   }
 
   return (
@@ -76,7 +81,7 @@ function Login() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label="Toggle password visibility"
               >
                 {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
               </button>
