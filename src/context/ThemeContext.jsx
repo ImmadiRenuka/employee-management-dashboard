@@ -1,7 +1,7 @@
 
 import { createContext, useContext, useState, useEffect } from "react";
 
-const ThemeContext = createContext();
+const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
@@ -13,11 +13,11 @@ export function ThemeProvider({ children }) {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => {
+  function toggleTheme() {
     setTheme((previousTheme) =>
       previousTheme === "light" ? "dark" : "light"
     );
-  };
+  }
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
@@ -27,5 +27,11 @@ export function ThemeProvider({ children }) {
 }
 
 export function useTheme() {
-  return useContext(ThemeContext);
+  const context = useContext(ThemeContext);
+
+  if (!context) {
+    throw new Error("useTheme must be used inside ThemeProvider");
+  }
+
+  return context;
 }
