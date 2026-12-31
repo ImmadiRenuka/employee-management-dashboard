@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import {
   Search,
@@ -6,6 +7,7 @@ import {
   Pencil,
   Trash2,
   Users,
+  X,
 } from "lucide-react";
 
 function Employees() {
@@ -55,13 +57,16 @@ function Employees() {
   const [search, setSearch] = useState("");
   const [department, setDepartment] = useState("All");
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState(null);
 
-  const [newEmployee, setNewEmployee] = useState({
+  const emptyForm = {
     name: "",
     email: "",
     department: "",
     position: "",
-  });
+  };
+
+  const [newEmployee, setNewEmployee] = useState(emptyForm);
 
   const filteredEmployees = employees.filter((employee) => {
     const matchesSearch =
@@ -74,31 +79,70 @@ function Employees() {
     return matchesSearch && matchesDepartment;
   });
 
+  const handleAddClick = () => {
+    setEditingId(null);
+    setNewEmployee(emptyForm);
+    setShowForm(true);
+  };
+
   const handleDelete = (id) => {
     if (window.confirm("Are you sure you want to delete this employee?")) {
-      setEmployees(employees.filter((employee) => employee.id !== id));
+      setEmployees((prev) =>
+        prev.filter((employee) => employee.id !== id)
+      );
     }
   };
 
-  const handleAddEmployee = (e) => {
+  const handleEditClick = (employee) => {
+    setEditingId(employee.id);
+    setNewEmployee({
+      name: employee.name,
+      email: employee.email,
+      department: employee.department,
+      position: employee.position,
+    });
+    setShowForm(true);
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    const employee = {
-      id: Date.now(),
-      ...newEmployee,
-      status: "Active",
-    };
+    if (editingId !== null) {
+      setEmployees((prev) =>
+        prev.map((employee) =>
+          employee.id === editingId
+            ? { ...employee, ...newEmployee }
+            : employee
+        )
+      );
+    } else {
+      setEmployees((prev) => [
+        ...prev,
+        {
+          id: Date.now(),
+          ...newEmployee,
+          status: "Active",
+        },
+      ]);
+    }
 
-    setEmployees([...employees, employee]);
-
-    setNewEmployee({
-      name: "",
-      email: "",
-      department: "",
-      position: "",
-    });
-
+    setNewEmployee(emptyForm);
+    setEditingId(null);
     setShowForm(false);
+  };
+
+  const handleView = (id) => {
+    window.location.href = `/employees/${id}`;
+  };
+
+  const activeCount = employees.filter(
+    (employee) => employee.status === "Active"
+  ).length;
+
+  const closeForm = () => {
+    setShowForm(false);
+    setEditingId(null);
+    setNewEmployee(emptyForm);
   };
 
   return (
@@ -109,25 +153,33 @@ function Employees() {
           <p>Manage your organization's employees.</p>
         </div>
 
-        <button
-          className="primary-btn"
-          onClick={() => setShowForm(!showForm)}
-        >
+        <button className="primary-btn" onClick={handleAddClick}>
           <Plus size={18} />
           Add Employee
         </button>
       </div>
 
       {showForm && (
-        <form className="employee-form" onSubmit={handleAddEmployee}>
-          <h2>Add New Employee</h2>
+        <form className="employee-form" onSubmit={handleSubmit}>
+          <div className="form-header">
+            <h2>
+              {editingId !== null ? "Edit Employee" : "Add New Employee"}
+            </h2>
+
+            <button type="button" onClick={closeForm} title="Close">
+              <X size={20} />
+            </button>
+          </div>
 
           <input
             type="text"
             placeholder="Full Name"
             value={newEmployee.name}
             onChange={(e) =>
-              setNewEmployee({ ...newEmployee, name: e.target.value })
+              setNewEmployee({
+                ...newEmployee,
+                name: e.target.value,
+              })
             }
             required
           />
@@ -137,7 +189,10 @@ function Employees() {
             placeholder="Email Address"
             value={newEmployee.email}
             onChange={(e) =>
-              setNewEmployee({ ...newEmployee, email: e.target.value })
+              setNewEmployee({
+                ...newEmployee,
+                email: e.target.value,
+              })
             }
             required
           />
@@ -160,13 +215,16 @@ function Employees() {
             placeholder="Position"
             value={newEmployee.position}
             onChange={(e) =>
-              setNewEmployee({ ...newEmployee, position: e.target.value })
+              setNewEmployee({
+                ...newEmployee,
+                position: e.target.value,
+              })
             }
             required
           />
 
           <button type="submit" className="primary-btn">
-            Save Employee
+            {editingId !== null ? "Update Employee" : "Save Employee"}
           </button>
         </form>
       )}
@@ -181,8 +239,11 @@ function Employees() {
         </div>
 
         <div className="stat-card">
-          <h3>{employees.filter((e) => e.status === "Active").length}</h3>
-          <p>Active Employees</p>
+          <Users size={25} />
+          <div>
+            <h3>{activeCount}</h3>
+            <p>Active Employees</p>
+          </div>
         </div>
       </div>
 
@@ -244,18 +305,14 @@ function Employees() {
                   <td className="action-buttons">
                     <button
                       title="View"
-                      onClick={() =>
-                        (window.location.href = `/employees/${employee.id}`)
-                      }
+                      onClick={() => handleView(employee.id)}
                     >
                       <Eye size={17} />
                     </button>
 
                     <button
                       title="Edit"
-                      onClick={() =>
-                        alert("Edit feature can be added next.")
-                      }
+                      onClick={() => handleEditClick(employee)}
                     >
                       <Pencil size={17} />
                     </button>
