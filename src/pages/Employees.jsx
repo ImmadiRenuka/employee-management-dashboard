@@ -1,6 +1,11 @@
 
 import { useState } from "react";
 import {
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
+
+import {
   Search,
   Plus,
   Eye,
@@ -11,6 +16,11 @@ import {
 } from "lucide-react";
 
 function Employees() {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const search = searchParams.get("search") || "";
+
   const [employees, setEmployees] = useState([
     {
       id: 1,
@@ -54,7 +64,6 @@ function Employees() {
     },
   ]);
 
-  const [search, setSearch] = useState("");
   const [department, setDepartment] = useState("All");
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
@@ -67,6 +76,10 @@ function Employees() {
   };
 
   const [newEmployee, setNewEmployee] = useState(emptyForm);
+
+  const handleSearchChange = (value) => {
+    setSearchParams(value ? { search: value } : {});
+  };
 
   const filteredEmployees = employees.filter((employee) => {
     const matchesSearch =
@@ -81,7 +94,7 @@ function Employees() {
 
   const handleAddClick = () => {
     setEditingId(null);
-    setNewEmployee(emptyForm);
+    setNewEmployee({ ...emptyForm });
     setShowForm(true);
   };
 
@@ -126,24 +139,22 @@ function Employees() {
       ]);
     }
 
-    setNewEmployee(emptyForm);
-    setEditingId(null);
-    setShowForm(false);
+    closeForm();
   };
 
   const handleView = (id) => {
-    window.location.href = `/employees/${id}`;
+    navigate(`/employees/${id}`);
+  };
+
+  const closeForm = () => {
+    setShowForm(false);
+    setEditingId(null);
+    setNewEmployee({ ...emptyForm });
   };
 
   const activeCount = employees.filter(
     (employee) => employee.status === "Active"
   ).length;
-
-  const closeForm = () => {
-    setShowForm(false);
-    setEditingId(null);
-    setNewEmployee(emptyForm);
-  };
 
   return (
     <div className="employees-page">
@@ -153,7 +164,11 @@ function Employees() {
           <p>Manage your organization's employees.</p>
         </div>
 
-        <button className="primary-btn" onClick={handleAddClick}>
+        <button
+          type="button"
+          className="primary-btn"
+          onClick={handleAddClick}
+        >
           <Plus size={18} />
           Add Employee
         </button>
@@ -176,10 +191,7 @@ function Employees() {
             placeholder="Full Name"
             value={newEmployee.name}
             onChange={(e) =>
-              setNewEmployee({
-                ...newEmployee,
-                name: e.target.value,
-              })
+              setNewEmployee({ ...newEmployee, name: e.target.value })
             }
             required
           />
@@ -189,10 +201,7 @@ function Employees() {
             placeholder="Email Address"
             value={newEmployee.email}
             onChange={(e) =>
-              setNewEmployee({
-                ...newEmployee,
-                email: e.target.value,
-              })
+              setNewEmployee({ ...newEmployee, email: e.target.value })
             }
             required
           />
@@ -202,10 +211,7 @@ function Employees() {
             placeholder="Department"
             value={newEmployee.department}
             onChange={(e) =>
-              setNewEmployee({
-                ...newEmployee,
-                department: e.target.value,
-              })
+              setNewEmployee({ ...newEmployee, department: e.target.value })
             }
             required
           />
@@ -215,10 +221,7 @@ function Employees() {
             placeholder="Position"
             value={newEmployee.position}
             onChange={(e) =>
-              setNewEmployee({
-                ...newEmployee,
-                position: e.target.value,
-              })
+              setNewEmployee({ ...newEmployee, position: e.target.value })
             }
             required
           />
@@ -254,7 +257,7 @@ function Employees() {
             type="text"
             placeholder="Search employees..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => handleSearchChange(e.target.value)}
           />
         </div>
 
@@ -304,6 +307,7 @@ function Employees() {
 
                   <td className="action-buttons">
                     <button
+                      type="button"
                       title="View"
                       onClick={() => handleView(employee.id)}
                     >
@@ -311,6 +315,7 @@ function Employees() {
                     </button>
 
                     <button
+                      type="button"
                       title="Edit"
                       onClick={() => handleEditClick(employee)}
                     >
@@ -318,6 +323,7 @@ function Employees() {
                     </button>
 
                     <button
+                      type="button"
                       title="Delete"
                       onClick={() => handleDelete(employee.id)}
                     >

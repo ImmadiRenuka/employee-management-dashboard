@@ -1,20 +1,31 @@
 
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Search, Bell, Sun, Moon } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 
 function Header() {
   const { theme, toggleTheme } = useTheme();
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
+
+  function handleSearch(event) {
+    event.preventDefault();
+    navigate(`/employees?search=${encodeURIComponent(search)}`);
+  }
 
   return (
     <header className="header">
-      <div className="header-search">
+      <form className="header-search" onSubmit={handleSearch}>
         <Search size={20} />
         <input
-          type="text"
+          type="search"
           placeholder="Search employees..."
           aria-label="Search employees"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
         />
-      </div>
+      </form>
 
       <div className="header-actions">
         <button
@@ -23,11 +34,7 @@ function Header() {
           aria-label="Toggle theme"
           title="Toggle theme"
         >
-          {theme === "light" ? (
-            <Moon size={20} />
-          ) : (
-            <Sun size={20} />
-          )}
+          {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
         </button>
 
         <button className="icon-button" aria-label="Notifications">
