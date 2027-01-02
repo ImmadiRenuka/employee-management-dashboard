@@ -82,8 +82,16 @@ Employee records are stored in browser Local Storage, so changes remain availabl
 - Role-based access control
 - Employee profile image uploads
 
-## Author
+## Screenshots
 
-**Immadi Renuka**
+### Login Page
+![Login Page](screenshots/login.png)
 
-GitHub: [ImmadiRenuka](https://github.com/ImmadiRenuka)
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Employee Management
+![Employee List](screenshots/employees.png)
+
+### Dark Mode
+![Dark Mode](screenshots/darkmode.png)
