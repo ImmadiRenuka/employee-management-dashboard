@@ -9,9 +9,24 @@ function Header() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
+  function handleSearchChange(event) {
+    const value = event.target.value;
+    setSearch(value);
+
+    // Clearing the search restores the full employee list.
+    if (value.trim() === "") {
+      navigate("/employees");
+    }
+  }
+
   function handleSearch(event) {
     event.preventDefault();
-    navigate(`/employees?search=${encodeURIComponent(search)}`);
+
+    if (search.trim() === "") {
+      navigate("/employees");
+    } else {
+      navigate(`/employees?search=${encodeURIComponent(search.trim())}`);
+    }
   }
 
   return (
@@ -23,7 +38,7 @@ function Header() {
           placeholder="Search employees..."
           aria-label="Search employees"
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={handleSearchChange}
         />
       </form>
 
