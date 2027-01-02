@@ -1,16 +1,89 @@
-# React + Vite
+# StaffSync – Employee Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Employee Management Dashboard built using React. It helps administrators manage employee records through a clean and user-friendly interface.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Admin Login and Logout
+- Dashboard with employee statistics
+- View all employees
+- Add new employees
+- Edit employee details
+- Delete employees
+- Search and filter employees
+- View individual employee profiles
+- Dark and Light mode
+- Persistent employee data using Local Storage
+- Responsive design for mobile and desktop
+- Protected routes
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- React Router DOM
+- Context API
+- Lucide React
+- Local Storage
+- Vite
 
-## Expanding the ESLint configuration
+## Installation and Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ImmadiRenuka/employee-management-dashboard.git
+   ```
+
+2. Navigate to the project folder:
+
+   ```bash
+   cd employee-management-dashboard
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL displayed in your terminal.
+
+## Project Structure
+
+```text
+src/
+├── components/
+├── context/
+├── layouts/
+├── pages/
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
+```
+
+## Data Storage
+
+Employee records are stored in browser Local Storage, so changes remain available after refreshing the page on the same browser.
+
+## Future Improvements
+
+- Backend API integration
+- Database integration
+- Role-based access control
+- Employee profile image uploads
+
+## Author
+
+**Immadi Renuka**
+
+GitHub: [ImmadiRenuka](https://github.com/ImmadiRenuka)
