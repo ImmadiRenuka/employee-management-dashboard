@@ -4,6 +4,7 @@ import {
   UserCheck,
   UserMinus,
   UserPlus,
+  ArrowRight,
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
@@ -13,7 +14,6 @@ function Dashboard() {
   const { employees } = useEmployees();
   const navigate = useNavigate();
 
-  // Calculate statistics from shared employee data
   const stats = [
     {
       title: "Total Employees",
@@ -45,8 +45,9 @@ function Dashboard() {
     },
   ];
 
-  // Show the five most recently added employees
-  const recentEmployees = [...employees].slice(-5).reverse();
+  const recentEmployees = [...employees]
+    .slice(-5)
+    .reverse();
 
   return (
     <div className="dashboard">
@@ -59,7 +60,6 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* Statistics Cards */}
       <div className="stats-grid">
         {stats.map((stat) => {
           const Icon = stat.icon;
@@ -78,7 +78,6 @@ function Dashboard() {
         })}
       </div>
 
-      {/* Recent Employees */}
       <section className="recent-employees">
         <div className="section-heading">
           <div>
@@ -90,7 +89,7 @@ function Dashboard() {
             className="view-all-btn"
             onClick={() => navigate("/employees")}
           >
-            View All
+            View All <ArrowRight size={16} />
           </button>
         </div>
 
@@ -99,7 +98,7 @@ function Dashboard() {
             <thead>
               <tr>
                 <th>Employee</th>
-                <th>Role</th>
+                <th>Position</th>
                 <th>Department</th>
                 <th>Status</th>
               </tr>
@@ -107,18 +106,22 @@ function Dashboard() {
 
             <tbody>
               {recentEmployees.map((employee) => (
-                <tr key={employee.id}>
+                <tr
+                  key={employee.id}
+                  onClick={() => navigate(`/employees/${employee.id}`)}
+                  style={{ cursor: "pointer" }}
+                >
                   <td>
                     <div className="employee-name">
                       <div className="employee-avatar">
-                        {employee.name.charAt(0)}
+                        {employee.name.charAt(0).toUpperCase()}
                       </div>
 
                       <strong>{employee.name}</strong>
                     </div>
                   </td>
 
-                  <td>{employee.role}</td>
+                  <td>{employee.position || employee.role || "N/A"}</td>
                   <td>{employee.department}</td>
 
                   <td>
@@ -140,6 +143,13 @@ function Dashboard() {
               <Users size={35} />
               <h3>No employees yet</h3>
               <p>Add employees to see them here.</p>
+
+              <button
+                className="primary-btn"
+                onClick={() => navigate("/employees")}
+              >
+                Add Employee
+              </button>
             </div>
           )}
         </div>

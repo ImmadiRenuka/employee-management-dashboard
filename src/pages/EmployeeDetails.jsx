@@ -1,6 +1,15 @@
 
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Mail, Briefcase, Building2, User } from "lucide-react";
+import {
+  ArrowLeft,
+  Mail,
+  Briefcase,
+  Building2,
+  User,
+  Pencil,
+  Hash,
+} from "lucide-react";
+
 import { useEmployees } from "../context/EmployeeContext";
 
 function EmployeeDetails() {
@@ -16,33 +25,104 @@ function EmployeeDetails() {
     return (
       <div className="page-content">
         <h2>Employee not found</h2>
-        <button onClick={() => navigate("/employees")}>
+        <button
+          className="primary-btn"
+          onClick={() => navigate("/employees")}
+        >
+          <ArrowLeft size={18} />
           Back to Employees
         </button>
       </div>
     );
   }
 
+  const details = [
+    {
+      label: "Employee ID",
+      value: employee.id,
+      icon: Hash,
+    },
+    {
+      label: "Email Address",
+      value: employee.email,
+      icon: Mail,
+    },
+    {
+      label: "Department",
+      value: employee.department,
+      icon: Building2,
+    },
+    {
+      label: "Position",
+      value: employee.position || employee.role || "Not specified",
+      icon: Briefcase,
+    },
+    {
+      label: "Employment Status",
+      value: employee.status,
+      icon: User,
+    },
+  ];
+
   return (
     <div className="page-content">
-      <button
-        className="primary-btn"
-        onClick={() => navigate("/employees")}
-      >
-        <ArrowLeft size={18} /> Back to Employees
-      </button>
+      <div className="page-header">
+        <div>
+          <button
+            className="primary-btn"
+            onClick={() => navigate("/employees")}
+          >
+            <ArrowLeft size={18} />
+            Back to Employees
+          </button>
+        </div>
+
+        <button
+          className="primary-btn"
+          onClick={() => navigate("/employees")}
+        >
+          <Pencil size={17} />
+          Edit Employee
+        </button>
+      </div>
 
       <div className="employee-form-container">
-        <h1>Employee Details</h1>
+        <div className="employee-details-heading">
+          <div className="employee-avatar">
+            {employee.name.charAt(0).toUpperCase()}
+          </div>
 
-        <h2>{employee.name}</h2>
+          <div>
+            <h1>{employee.name}</h1>
+            <p>{employee.position || employee.role}</p>
 
-        <p><Mail size={18} /> Email: {employee.email}</p>
-        <p><Building2 size={18} /> Department: {employee.department}</p>
-        <p>
-          <Briefcase size={18} /> Position: {employee.position || employee.role}
-        </p>
-        <p><User size={18} /> Status: {employee.status}</p>
+            <span
+              className={`status-badge ${employee.status
+                .toLowerCase()
+                .replace(" ", "-")}`}
+            >
+              {employee.status}
+            </span>
+          </div>
+        </div>
+
+        <h2>Personal Information</h2>
+
+        <div className="employee-details-grid">
+          {details.map((detail) => {
+            const Icon = detail.icon;
+
+            return (
+              <div className="employee-detail-item" key={detail.label}>
+                <Icon size={20} />
+                <div>
+                  <span>{detail.label}</span>
+                  <strong>{detail.value}</strong>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

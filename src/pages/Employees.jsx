@@ -15,54 +15,15 @@ import {
   X,
 } from "lucide-react";
 
+import { useEmployees } from "../context/EmployeeContext";
+
 function Employees() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const search = searchParams.get("search") || "";
+  const { employees, setEmployees } = useEmployees();
 
-  const [employees, setEmployees] = useState([
-    {
-      id: 1,
-      name: "Aarav Sharma",
-      email: "aarav@gmail.com",
-      department: "Development",
-      position: "Frontend Developer",
-      status: "Active",
-    },
-    {
-      id: 2,
-      name: "Priya Reddy",
-      email: "priya@gmail.com",
-      department: "Design",
-      position: "UI/UX Designer",
-      status: "Active",
-    },
-    {
-      id: 3,
-      name: "Rahul Verma",
-      email: "rahul@gmail.com",
-      department: "Development",
-      position: "Backend Developer",
-      status: "Active",
-    },
-    {
-      id: 4,
-      name: "Sneha Patel",
-      email: "sneha@gmail.com",
-      department: "HR",
-      position: "HR Manager",
-      status: "Inactive",
-    },
-    {
-      id: 5,
-      name: "Arjun Kumar",
-      email: "arjun@gmail.com",
-      department: "Marketing",
-      position: "Marketing Executive",
-      status: "Active",
-    },
-  ]);
+  const search = searchParams.get("search") || "";
 
   const [department, setDepartment] = useState("All");
   const [showForm, setShowForm] = useState(false);
@@ -112,7 +73,7 @@ function Employees() {
       name: employee.name,
       email: employee.email,
       department: employee.department,
-      position: employee.position,
+      position: employee.position || employee.role || "",
     });
     setShowForm(true);
   };
@@ -267,9 +228,12 @@ function Employees() {
         >
           <option value="All">All Departments</option>
           <option value="Development">Development</option>
+          <option value="Engineering">Engineering</option>
           <option value="Design">Design</option>
           <option value="HR">HR</option>
+          <option value="Human Resources">Human Resources</option>
           <option value="Marketing">Marketing</option>
+          <option value="Analytics">Analytics</option>
         </select>
       </div>
 
@@ -295,11 +259,11 @@ function Employees() {
                   </td>
 
                   <td>{employee.department}</td>
-                  <td>{employee.position}</td>
+                  <td>{employee.position || employee.role}</td>
 
                   <td>
                     <span
-                      className={`status-badge ${employee.status.toLowerCase()}`}
+                      className={`status-badge ${employee.status.toLowerCase().replace(" ", "-")}`}
                     >
                       {employee.status}
                     </span>
